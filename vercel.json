@@ -1,11 +1,15 @@
 {
-  "build": {
-    "command": "npm install && node --experimental-modules ./node_modules/vite/bin/vite.js build",
-    "outputDirectory": "dist",
-    "env": {
-      "NODE_ENV": "production"
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist",
+        "installCommand": "npm install",
+        "buildCommand": "node --experimental-modules ./node_modules/vite/bin/vite.js build"
+      }
     }
-  },
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
